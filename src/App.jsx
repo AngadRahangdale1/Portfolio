@@ -9,13 +9,14 @@ import AboutNavItem from './components/AboutNavItem'
 import ContactNavItem from './components/ContactNavItem'
 import Form from './Form'
 import HeroArt from './assets/hero.png'
+import AngadImg from './assets/AngadImg.png'
 import ReactLogo from './assets/react.svg'
 import ViteLogo from './assets/vite.svg'
 import CertImg1 from './assets/Screenshot 2025-08-30 225519 (1).png'
 import CertImg2 from './assets/Screenshot 2026-03-23 005912.png'
 import CertImg3 from './assets/Screenshot 2026-03-23 010023.png'
 import CertImg4 from './assets/Screenshot 2026-03-23 010116.png'
-import { FiGithub } from 'react-icons/fi'
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 import {
   SiHtml5,
   SiJavascript,
@@ -319,7 +320,10 @@ const aboutWheelSections = [
   },
 ]
 
+// UPDATED HERO SECTION
 function HeroSection({ sectionRef }) {
+  const resumeFilePath = `${import.meta.env.BASE_URL}resume.pdf`
+
   return (
     <section ref={sectionRef} className="hero-shell">
       <div className="hero-panel flex w-full max-w-5xl flex-col items-center gap-10 py-4 md:flex-row md:items-stretch">
@@ -338,6 +342,27 @@ function HeroSection({ sectionRef }) {
             I blend design, animation, and modern web tech to build interfaces that
             feel smooth, focused, and a little bit cosmic.
           </p>
+          <div className="pt-2">
+            <a
+              href={resumeFilePath}
+              download="Angad-Rahangdale-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-600"
+            >
+              ⬇ Download Resume
+            </a>
+          </div>
+        </div>
+
+        <div className="hero-image-wrap">
+          <div className="hero-image-frame">
+            <img
+              src={AngadImg}
+              alt="Angad Rahangdale portrait"
+              className="hero-avatar"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -366,7 +391,7 @@ function CertificateModal({ certificate, onClose }) {
           ✕
         </button>
 
-        <div className="p-6 md:p-10 space-y-6">
+        <div className="space-y-6 p-5 sm:p-6 md:p-10">
           <img
             src={certificate.image}
             alt={certificate.title}
@@ -374,24 +399,24 @@ function CertificateModal({ certificate, onClose }) {
           />
 
           <div className="space-y-4">
-            <h2 className="text-3xl md:text-4xl font-semibold text-slate-50">
+            <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl md:text-4xl">
               {certificate.title}
             </h2>
-            <p className="text-lg md:text-xl text-slate-300/90 leading-relaxed">
+            <p className="text-base leading-relaxed text-slate-300/90 md:text-xl">
               {certificate.description}
             </p>
           </div>
 
-          <div className="flex gap-4 pt-4">
+          <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:gap-4">
             <button
               onClick={handleDownload}
-              className="px-6 py-3 bg-sky-500 hover:bg-sky-600 text-white font-semibold rounded-lg transition-colors"
+              className="w-full rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-sky-600 sm:w-auto"
             >
               ⬇ Download Certificate
             </button>
             <button
               onClick={onClose}
-              className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition-colors"
+              className="w-full rounded-lg bg-slate-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-slate-600 sm:w-auto"
             >
               Close
             </button>
@@ -483,7 +508,7 @@ function App() {
 
         {/* Center content */}
         <main className="flex-1 px-4 pb-10 pt-2 sm:px-6 lg:px-10">
-          <div className="mx-auto flex max-w-5xl flex-col gap-20">
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-14 sm:gap-20">
             <HeroSection sectionRef={homeRef} />
 
             <section ref={projectsRef} className="space-y-4">
@@ -753,30 +778,72 @@ function App() {
               </div>
             </section>
 
-            <section ref={contactRef} className="space-y-4 mb-10">
+            <section ref={contactRef} className="contact-section space-y-4 mb-10">
               <h2 className="text-3xl font-semibold text-slate-50">Contact</h2>
               <p className="text-base text-slate-300/85 md:text-lg">
                 Let&apos;s connect. Drop a message or reach out on your preferred platform.
               </p>
-              <div className="max-w-2xl">
-                <Form />
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr]">
+                <article className="rounded-2xl border border-slate-700/60 bg-slate-900/60 p-5 sm:p-6">
+                  <div className="flex flex-col items-center text-center">
+                    <img
+                      src={AngadImg}
+                      alt="Angad Rahangdale"
+                      className="h-28 w-28 rounded-full border-2 border-sky-500/70 object-cover shadow-lg shadow-sky-500/20"
+                    />
+                    <h3 className="mt-4 text-xl font-semibold text-slate-100">Angad Rahangdale</h3>
+                    <p className="mt-1 text-sm text-slate-300/85">Full-Stack Developer</p>
+                  </div>
+
+                  <div className="mt-5 space-y-3">
+                    <a
+                      href="https://github.com/AngadRahangdale1"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-sky-500 hover:text-sky-300"
+                    >
+                      <FiGithub className="text-base" />
+                      GitHub
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/angad-rahangdale-2b9ab5281/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-sky-500 hover:text-sky-300"
+                    >
+                      <FiLinkedin className="text-base" />
+                      LinkedIn
+                    </a>
+                    <a
+                      href="mailto:angadkummar82@gmail.com"
+                      className="flex items-center gap-3 rounded-lg border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-sky-500 hover:text-sky-300"
+                    >
+                      <FiMail className="text-base" />
+                      angadkummar82@gmail.com
+                    </a>
+                  </div>
+                </article>
+
+                <div className="max-w-2xl">
+                  <Form />
+                </div>
               </div>
             </section>
           </div>
         </main>
 
-        <footer className="border-t border-slate-800/80 bg-slate-950/80 px-4 py-10 sm:px-6 lg:px-10">
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">
-            <div className="space-y-3">
+        <footer className="site-footer border-t border-slate-800/80 bg-slate-950/80 px-4 py-10 sm:px-6 lg:px-10">
+          <div className="footer-grid mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="footer-block space-y-3">
               <h3 className="text-lg font-semibold text-slate-100">Angad Portfolio</h3>
               <p className="text-sm leading-relaxed text-slate-300/80">
                 Full-stack focused developer building reliable and modern web experiences.
               </p>
             </div>
 
-            <div className="space-y-3">
+            <div className="footer-block space-y-3">
               <h3 className="text-lg font-semibold text-slate-100">Quick Links</h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="footer-links flex flex-wrap gap-2">
                 {['home', 'projects', 'skills', 'about', 'contact'].map((section) => (
                   <button
                     key={section}
@@ -790,7 +857,7 @@ function App() {
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="footer-block space-y-3">
               <h3 className="text-lg font-semibold text-slate-100">Contact</h3>
               <p className="text-sm text-slate-300/90">Use the contact form above to send a direct message.</p>
               <a
